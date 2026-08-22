@@ -1,0 +1,15 @@
+import { chromium } from '/Users/lukasz/Desktop/figma_agents/node_modules/playwright/index.mjs'
+const b = await chromium.launch()
+const page = await b.newPage({ viewport: { width: 1440, height: 900 } })
+const log = []
+page.on('console', (m) => log.push(`${m.type()}: ${m.text()}`.slice(0, 220)))
+page.on('pageerror', (e) => log.push('PAGEERROR: ' + e.message.slice(0, 220)))
+await page.goto('http://localhost:4322/', { waitUntil: 'networkidle', timeout: 90000 })
+await page.locator('a[href*="uslugi/instalacje-elektryczne"]').first().click()
+await page.waitForTimeout(3500)
+console.log('URL:', page.url())
+console.log('h1:', await page.locator('h1').count())
+console.log('main:', (await page.locator('main').innerHTML()).slice(0, 160))
+console.log('--- LOGI PRZEGLĄDARKI ---')
+log.slice(0, 14).forEach((l) => console.log(' ', l))
+await b.close()

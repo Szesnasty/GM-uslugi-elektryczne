@@ -14,14 +14,19 @@ useJsonLd(firmaLd, faqLd)
 </script>
 
 <template>
-  <SectionHero />
-  <SectionAtuty />
-  <SectionUslugi />
-  <SectionOMnie />
-  <SectionProces />
-  <SectionRealizacje />
-  <SectionObszar />
-  <SectionOpinie />
-  <SectionFaq />
-  <SectionKontakt />
+  <!-- Jeden element w korzeniu: <Transition> przy przejściach między stronami
+       nie potrafi animować fragmentu z wieloma węzłami — nawigacja kliencka
+       kończyła się wtedy pustą stroną. -->
+  <div>
+    <SectionHero />
+    <SectionAtuty />
+    <SectionUslugi />
+    <SectionOMnie />
+    <SectionProces />
+    <SectionRealizacje />
+    <SectionObszar />
+    <SectionOpinie />
+    <SectionFaq />
+    <SectionKontakt />
+  </div>
 </template>
