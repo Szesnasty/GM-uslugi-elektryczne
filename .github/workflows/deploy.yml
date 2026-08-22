@@ -28,7 +28,13 @@ jobs:
           cache: npm
 
       - name: Instalacja zależności
-        run: npm ci
+        # `npm ci` jest ścieżką podstawową (instalacja dokładnie z lockfile).
+        # Fallback na `npm install` zabezpiecza przed znanym błędem npm:
+        # przy zagnieżdżonych kopiach pakietów gubiona jest flaga `optional`
+        # przy binariach platformowych i `npm ci` przerywa się na Linuksie
+        # (EBADPLATFORM / „Missing … from lock file"). Gdyby ktoś w przyszłości
+        # przegenerował lockfile na macOS, publikacja mimo to przejdzie.
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
       - name: Generowanie strony statycznej
         # GitHub Pages serwuje projekt w podkatalogu — stąd prefiks adresów.
