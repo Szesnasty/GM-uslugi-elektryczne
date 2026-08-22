@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SYSTEM DESIGNU — GM Usługi Elektryczne
+   Grafit + bursztyn („napięcie"): ciemna, techniczna baza i jeden mocny,
+   ciepły akcent. Czytelnie kojarzy się z elektryką bez ogrywania kliszy
+   żółto-czarnej taśmy ostrzegawczej.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* — Grafit: baza ciemnych sekcji — */
+  --color-graphite-950: #05080c;
+  --color-graphite-900: #0b1017;
+  --color-graphite-850: #101720;
+  --color-graphite-800: #161f2a;
+  --color-graphite-700: #1f2a38;
+  --color-graphite-600: #2c3a4b;
+  --color-graphite-500: #44566c;
+  --color-graphite-400: #6b7f96;
+  --color-graphite-300: #9aabbe;
+  --color-graphite-200: #c3cfdc;
+
+  /* — Bursztyn („amper"): akcent, CTA, podkreślenia — */
+  --color-amp-200: #ffe9b0;
+  --color-amp-300: #ffd97a;
+  --color-amp-400: #ffc94a;
+  --color-amp-500: #ffb300;
+  --color-amp-600: #e09600;
+  --color-amp-700: #b87a00;
+
+  /* — Volt: chłodny akcent pomocniczy (poświaty, wykresy) — */
+  --color-volt-400: #4fc3f7;
+  --color-volt-500: #22a7e8;
+
+  /* — Jasne sekcje — */
+  --color-sand-50: #f8f9fb;
+  --color-sand-100: #eff2f6;
+  --color-sand-200: #e0e6ee;
+  --color-sand-300: #cbd4e0;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1rem;
+
+  --shadow-lift: 0 18px 44px -12px rgb(5 8 12 / 0.28);
+  --shadow-glow: 0 0 0 1px rgb(255 179 0 / 0.35), 0 12px 40px -8px rgb(255 179 0 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Baza ─────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Zapas pod przyklejony nagłówek przy skokach do kotwic */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-graphite-900 font-sans text-graphite-200 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Widoczny, spójny focus — obsługa z klawiatury musi być czytelna */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-amp-500;
+    border-radius: 0.35rem;
+  }
+
+  ::selection {
+    @apply bg-amp-500 text-graphite-950;
+  }
+
+  /* Szanujemy ustawienie systemowe „ogranicz ruch" */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── Narzędzia ────────────────────────────────────────────────────────── */
+
+/* Jednolita szerokość i oddechy treści na wszystkich sekcjach */
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+}
+
+/* Pionowy rytm sekcji */
+@utility section-y {
+  @apply py-20 md:py-28 lg:py-32;
+}
+
+/* Nagłówek sekcji z bursztynowym „przewodem” nad tytułem */
+@utility eyebrow {
+  @apply inline-flex items-center gap-2.5 font-display text-xs font-semibold
+         uppercase tracking-[0.18em] text-amp-500;
+}
+
+/* Delikatna szklana powierzchnia na ciemnym tle */
+@utility surface-dark {
+  @apply rounded-card border border-white/[0.07] bg-white/[0.03] backdrop-blur-sm;
+}
+
+/* Siatka techniczna — subtelne tło nawiązujące do schematu instalacji */
+@utility grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ─── Animacje ─────────────────────────────────────────────────────────── */
+
+/* Wjazd elementów przy scrollu — sterowany dyrektywą v-reveal.
+   Ukrywamy TYLKO gdy JS działa (klasa .js na <html>), żeby przy wyłączonym
+   JavaScripcie treść nie została niewidoczna. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Impuls „prądu" biegnący wzdłuż linii pod nagłówkiem */
+@keyframes current-flow {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+.current-line::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, var(--color-amp-400), transparent);
+  animation: current-flow 4.5s var(--ease-out-soft) infinite;
+}
+
+/* Powolne pulsowanie poświaty w tle hero */
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.07); }
+}
+
+.glow-breathe {
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+/* ─── Przejścia stron ──────────────────────────────────────────────────── */
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s var(--ease-out-soft), transform 0.25s var(--ease-out-soft);
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
