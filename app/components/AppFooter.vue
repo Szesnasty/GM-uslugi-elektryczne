@@ -13,7 +13,7 @@ const rok = new Date().getFullYear()
         <div>
           <AppLogo />
 
-          <p class="mt-6 max-w-sm text-sm leading-relaxed text-graphite-400">
+          <p class="mt-6 max-w-sm text-base leading-relaxed text-graphite-400">
             Instalacje elektryczne, modernizacje, pomiary z protokołem i usuwanie
             awarii. Białystok, gmina Juchnowiec Kościelny i okolice powiatu
             białostockiego.
@@ -55,7 +55,7 @@ const rok = new Date().getFullYear()
             <li v-for="u in uslugi" :key="u.slug">
               <NuxtLink
                 :to="`/uslugi/${u.slug}`"
-                class="text-sm text-graphite-400 transition-colors hover:text-amp-400"
+                class="text-base text-graphite-400 transition-colors hover:text-amp-400"
               >
                 {{ u.tytul }}
               </NuxtLink>
@@ -69,7 +69,7 @@ const rok = new Date().getFullYear()
             Kontakt
           </p>
 
-          <ul class="mt-5 space-y-4 text-sm">
+          <ul class="mt-5 space-y-4 text-base">
             <li>
               <a
                 :href="`tel:${firma.telefonRaw}`"

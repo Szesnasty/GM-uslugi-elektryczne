@@ -23,7 +23,7 @@ import { firma, opinie, cechyZOpinii } from '~/data/firma'
         <li
           v-for="c in cechyZOpinii"
           :key="c"
-          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-graphite-200"
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-base text-graphite-200"
         >
           <Star class="h-3.5 w-3.5 fill-amp-500 text-amp-500" :stroke-width="0" />
           {{ c }}
@@ -51,7 +51,7 @@ import { firma, opinie, cechyZOpinii } from '~/data/firma'
             </span>
           </div>
 
-          <blockquote class="mt-5 text-[0.9375rem] leading-relaxed text-graphite-200">
+          <blockquote class="mt-5 text-base leading-relaxed text-graphite-200">
             {{ o.tresc }}
           </blockquote>
 
@@ -62,7 +62,7 @@ import { firma, opinie, cechyZOpinii } from '~/data/firma'
               {{ o.autor.charAt(0) }}
             </span>
             <span class="min-w-0">
-              <span class="block truncate font-display text-sm font-semibold text-white">
+              <span class="block truncate font-display text-base font-semibold text-white">
                 {{ o.autor }}
               </span>
               <span class="mt-0.5 block text-xs text-graphite-400">

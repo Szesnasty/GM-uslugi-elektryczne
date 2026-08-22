@@ -93,7 +93,7 @@ const przedTelefonem = [
             {{ firma.telefon }}
           </a>
 
-          <p class="mt-3 text-sm leading-relaxed text-graphite-300">
+          <p class="mt-3 text-base leading-relaxed text-graphite-300">
             <template v-if="gotowe && dzisiaj?.od">
               Dziś czynne {{ dzisiaj.od }}–{{ dzisiaj.do }}.
             </template>
@@ -146,7 +146,7 @@ const przedTelefonem = [
             {{ firma.email }}
           </a>
 
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-graphite-400">
+          <p class="mt-3 flex-1 text-base leading-relaxed text-graphite-400">
             Wygodne przy większych zleceniach — możesz od razu dołączyć rzut
             budynku, projekt instalacji albo zdjęcia rozdzielnicy. Odpisuję
             zwykle tego samego dnia roboczego.
@@ -168,10 +168,10 @@ const przedTelefonem = [
             </span>
             <div>
               <p class="text-xs uppercase tracking-wider text-graphite-500">Adres</p>
-              <p class="mt-1.5 font-display text-sm font-semibold text-white">
+              <p class="mt-1.5 font-display text-base font-semibold text-white">
                 {{ firma.nazwaPelna }}
               </p>
-              <p class="mt-1 text-sm leading-relaxed text-graphite-300">
+              <p class="mt-1 text-base leading-relaxed text-graphite-300">
                 {{ firma.adres.ulica }}<br >
                 {{ firma.adres.kod }} {{ firma.adres.miejscowosc }}
               </p>
@@ -184,7 +184,7 @@ const przedTelefonem = [
             </span>
             <div class="flex-1">
               <p class="text-xs uppercase tracking-wider text-graphite-500">Godziny pracy</p>
-              <ul class="mt-2 space-y-1.5 text-sm">
+              <ul class="mt-2 space-y-1.5 text-base">
                 <li
                   v-for="g in firma.godziny"
                   :key="g.dni"
@@ -211,7 +211,7 @@ const przedTelefonem = [
             Zanim zadzwonisz
           </p>
 
-          <p class="mt-4 text-sm leading-relaxed text-graphite-400">
+          <p class="mt-4 text-base leading-relaxed text-graphite-400">
             Nie musisz nic przygotowywać — ale im więcej z tych rzeczy powiesz
             od razu, tym szybciej podam konkretną cenę zamiast widełek.
           </p>
@@ -220,7 +220,7 @@ const przedTelefonem = [
             <li
               v-for="(p, i) in przedTelefonem"
               :key="i"
-              class="flex items-start gap-3 text-sm leading-relaxed text-graphite-200"
+              class="flex items-start gap-3 text-base leading-relaxed text-graphite-200"
             >
               <span
                 class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amp-500/15 font-display text-[0.65rem] font-bold text-amp-400"

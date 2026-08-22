@@ -21,7 +21,7 @@ import { atuty } from '~/data/firma'
         <p class="font-display text-base font-semibold text-white">
           {{ a.tytul }}
         </p>
-        <p class="mt-2 text-sm leading-relaxed text-graphite-400">
+        <p class="mt-2 text-base leading-relaxed text-graphite-400">
           {{ a.opis }}
         </p>
 

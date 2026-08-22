@@ -15,7 +15,7 @@ import { faq, firma } from '~/data/firma'
         />
 
         <div v-reveal="120" class="mt-8 rounded-card border border-sand-200 bg-white p-6">
-          <p class="text-sm leading-relaxed text-graphite-600">
+          <p class="text-base leading-relaxed text-graphite-600">
             Nie ma tu Twojego pytania? Zadzwoń — na proste rzeczy odpowiem od ręki,
             bez umawiania wizyty.
           </p>
@@ -36,7 +36,7 @@ import { faq, firma } from '~/data/firma'
           class="group rounded-card border border-sand-200 bg-white transition-colors open:border-amp-500/40"
         >
           <summary
-            class="flex cursor-pointer list-none items-center justify-between gap-5 p-6 font-display text-base font-semibold text-graphite-900 [&::-webkit-details-marker]:hidden"
+            class="flex cursor-pointer list-none items-center justify-between gap-5 p-6 font-display text-lg font-semibold text-graphite-900 [&::-webkit-details-marker]:hidden"
           >
             {{ f.pytanie }}
             <span
@@ -46,7 +46,7 @@ import { faq, firma } from '~/data/firma'
             </span>
           </summary>
 
-          <div class="px-6 pb-6 text-sm leading-relaxed text-graphite-600">
+          <div class="px-6 pb-6 text-base leading-relaxed text-graphite-600">
             {{ f.odpowiedz }}
           </div>
         </details>

@@ -32,10 +32,10 @@ import { proces } from '~/data/firma'
             {{ k.nr }}
           </span>
 
-          <h3 class="mt-6 text-lg text-graphite-900">
+          <h3 class="mt-6 text-xl text-graphite-900">
             {{ k.tytul }}
           </h3>
-          <p class="mt-3 text-sm leading-relaxed text-graphite-500">
+          <p class="mt-3 text-base leading-relaxed text-graphite-500">
             {{ k.opis }}
           </p>
         </li>

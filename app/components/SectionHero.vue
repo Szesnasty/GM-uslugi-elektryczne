@@ -49,7 +49,7 @@ const punkty = ['Bezpłatna wycena', 'Protokoły z pomiarów', 'Faktura VAT']
           <span class="text-amp-500">Białystok i okolice</span>
         </h1>
 
-        <p v-reveal="160" class="mt-7 max-w-xl text-lg leading-relaxed text-graphite-300">
+        <p v-reveal="160" class="mt-7 max-w-xl text-lg leading-relaxed text-graphite-300 sm:text-xl">
           Nowe instalacje w domach, wymiana starych, pomiary z protokołem i awarie.
           <span class="text-white">{{ firma.wlasciciel }}</span> — elektryk z Niewodnicy
           Nargilewskiej, na budowach w powiecie białostockim od lat.
@@ -59,7 +59,7 @@ const punkty = ['Bezpłatna wycena', 'Protokoły z pomiarów', 'Faktura VAT']
           <li
             v-for="p in punkty"
             :key="p"
-            class="flex items-center gap-2 text-sm font-medium text-graphite-200"
+            class="flex items-center gap-2 text-base font-medium text-graphite-200"
           >
             <span class="flex h-5 w-5 items-center justify-center rounded-full bg-amp-500/15">
               <Check class="h-3 w-3 text-amp-400" :stroke-width="3" />
@@ -119,7 +119,7 @@ const punkty = ['Bezpłatna wycena', 'Protokoły z pomiarów', 'Faktura VAT']
             {{ firma.telefon }}
           </a>
 
-          <p class="mt-3 text-sm leading-relaxed text-graphite-400">
+          <p class="mt-3 text-base leading-relaxed text-graphite-400">
             <template v-if="gotowe && dzisiaj?.od">
               Dziś czynne {{ dzisiaj.od }}–{{ dzisiaj.do }}.
             </template>
@@ -135,7 +135,7 @@ const punkty = ['Bezpłatna wycena', 'Protokoły z pomiarów', 'Faktura VAT']
 
           <hr class="my-7 border-white/8">
 
-          <dl class="space-y-4 text-sm">
+          <dl class="space-y-4 text-base">
             <div class="flex justify-between gap-4">
               <dt class="text-graphite-400">Dojazd</dt>
               <dd class="text-right font-medium text-graphite-200">

@@ -54,7 +54,7 @@ const onKeydown = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = f
           v-for="item in nav"
           :key="item.to"
           :to="item.to"
-          class="rounded-lg px-3.5 py-2 text-sm font-medium text-graphite-300 transition-colors hover:bg-white/5 hover:text-white"
+          class="rounded-lg px-3.5 py-2 text-base font-medium text-graphite-300 transition-colors hover:bg-white/5 hover:text-white"
         >
           {{ item.label }}
         </NuxtLink>

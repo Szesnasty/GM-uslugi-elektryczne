@@ -53,6 +53,12 @@
 
 @layer base {
   html {
+    /* Podnosimy bazę z domyślnych 16px na ~17px. Wartość procentowa (a nie
+       sztywne px) skaluje się względem ustawień przeglądarki, więc osoba,
+       która powiększyła czcionkę systemowo, nadal dostaje swój rozmiar.
+       Tailwind liczy w rem, więc razem z tekstem rosną też odstępy —
+       proporcje układu zostają nienaruszone. */
+    font-size: 106.25%;
     scroll-behavior: smooth;
     /* Zapas pod przyklejony nagłówek przy skokach do kotwic */
     scroll-padding-top: 5.5rem;

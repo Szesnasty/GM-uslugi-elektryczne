@@ -90,7 +90,7 @@ useJsonLd(
               <h1 class="text-3xl leading-[1.12] text-white sm:text-4xl lg:text-5xl">
                 {{ usluga.tytul }}
               </h1>
-              <p class="mt-5 text-lg leading-relaxed text-graphite-300">
+              <p class="mt-5 text-lg leading-relaxed text-graphite-300 sm:text-xl">
                 {{ usluga.krotki }}
               </p>
 
@@ -112,7 +112,7 @@ useJsonLd(
               Na czym to polega
             </p>
 
-            <p class="mt-6 text-lg leading-relaxed text-graphite-700">
+            <p class="mt-6 text-lg leading-relaxed text-graphite-700 sm:text-xl">
               {{ usluga.intro }}
             </p>
 
@@ -121,7 +121,7 @@ useJsonLd(
               class="mt-10 flex gap-4 rounded-card border border-amp-500/30 bg-amp-500/8 p-6"
             >
               <Lightbulb class="h-5 w-5 shrink-0 text-amp-600" :stroke-width="2" />
-              <p class="text-sm leading-relaxed text-graphite-700">
+              <p class="text-base leading-relaxed text-graphite-700">
                 {{ usluga.dlaczego }}
               </p>
             </aside>
@@ -134,7 +134,7 @@ useJsonLd(
               <li
                 v-for="(z, i) in usluga.zakres"
                 :key="i"
-                class="flex items-start gap-3 text-sm leading-relaxed text-graphite-600"
+                class="flex items-start gap-3 text-base leading-relaxed text-graphite-600"
               >
                 <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amp-500/15">
                   <Check class="h-3 w-3 text-amp-600" :stroke-width="3" />
@@ -144,7 +144,7 @@ useJsonLd(
             </ul>
 
             <div class="mt-8 border-t border-sand-200 pt-6">
-              <p class="text-sm leading-relaxed text-graphite-500">
+              <p class="text-base leading-relaxed text-graphite-500">
                 Zakres dopasowuję do konkretnego budynku. Wycena po oględzinach
                 jest bezpłatna i niezobowiązująca.
               </p>
@@ -181,11 +181,11 @@ useJsonLd(
               <h3 class="mt-5 text-base leading-snug text-graphite-900">
                 {{ u.tytul }}
               </h3>
-              <p class="mt-2.5 flex-1 text-sm leading-relaxed text-graphite-500">
+              <p class="mt-2.5 flex-1 text-base leading-relaxed text-graphite-500">
                 {{ u.krotki }}
               </p>
 
-              <span class="mt-5 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-graphite-900 group-hover:text-amp-600">
+              <span class="mt-5 inline-flex items-center gap-1.5 font-display text-base font-semibold text-graphite-900 group-hover:text-amp-600">
                 Szczegóły
                 <ArrowUpRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" :stroke-width="2.2" />
               </span>

@@ -39,7 +39,7 @@ withDefaults(
 
     <p
       v-if="lead"
-      class="mt-5 text-base leading-relaxed sm:text-lg"
+      class="mt-5 text-lg leading-relaxed sm:text-xl"
       :class="tone === 'dark' ? 'text-graphite-300' : 'text-graphite-500'"
     >
       {{ lead }}

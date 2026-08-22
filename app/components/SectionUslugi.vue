@@ -27,16 +27,16 @@ import { uslugi } from '~/data/firma'
             <IkonaUslugi :nazwa="u.ikona" class="h-[1.4rem] w-[1.4rem]" />
           </span>
 
-          <h3 class="mt-6 text-lg leading-snug text-graphite-900">
+          <h3 class="mt-6 text-xl leading-snug text-graphite-900">
             {{ u.tytul }}
           </h3>
 
-          <p class="mt-3 flex-1 text-sm leading-relaxed text-graphite-500">
+          <p class="mt-3 flex-1 text-base leading-relaxed text-graphite-500">
             {{ u.krotki }}
           </p>
 
           <span
-            class="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-graphite-900 transition-colors group-hover:text-amp-600"
+            class="mt-6 inline-flex items-center gap-1.5 font-display text-base font-semibold text-graphite-900 transition-colors group-hover:text-amp-600"
           >
             Szczegóły
             <ArrowUpRight

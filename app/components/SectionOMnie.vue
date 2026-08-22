@@ -57,7 +57,7 @@ import { firma, oMnie } from '~/data/firma'
             <dt class="font-display text-2xl font-bold text-amp-500">
               {{ l.wartosc }}
             </dt>
-            <dd class="mt-1.5 text-sm leading-snug text-graphite-400">
+            <dd class="mt-1.5 text-base leading-snug text-graphite-400">
               {{ l.etykieta }}
             </dd>
           </div>

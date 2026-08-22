@@ -37,7 +37,7 @@ const trasaHref = computed(
           <li
             v-for="m in obszar"
             :key="m"
-            class="inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-white px-3.5 py-2 text-sm font-medium text-graphite-700"
+            class="inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-white px-3.5 py-2 text-base font-medium text-graphite-700"
           >
             <Check class="h-3.5 w-3.5 text-amp-600" :stroke-width="2.6" />
             {{ m }}
@@ -45,7 +45,7 @@ const trasaHref = computed(
         </ul>
 
         <div v-reveal="180" class="mt-10 rounded-card border border-sand-200 bg-white p-6">
-          <p class="flex items-start gap-3 text-sm leading-relaxed text-graphite-600">
+          <p class="flex items-start gap-3 text-base leading-relaxed text-graphite-600">
             <MapPin class="mt-0.5 h-5 w-5 shrink-0 text-amp-600" :stroke-width="2" />
             <span>
               <span class="block font-display font-semibold text-graphite-900">
@@ -88,7 +88,7 @@ const trasaHref = computed(
               <p class="font-display text-lg font-semibold text-white">
                 Mapa obszaru działania
               </p>
-              <p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-graphite-400">
+              <p class="mx-auto mt-2 max-w-xs text-base leading-relaxed text-graphite-400">
                 Mapa pochodzi z Google i ustawia własne pliki cookie. Ładuje się
                 dopiero, gdy o to poprosisz.
               </p>
